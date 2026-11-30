@@ -506,4 +506,14 @@ body {
   color: red;
   margin-top: 10px;
 }
+.footer-policies a {
+    color: #D4AF37;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+.footer-policies a:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
 
