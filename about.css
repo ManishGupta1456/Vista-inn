@@ -1,0 +1,165 @@
+
+/* =========================================
+   HOTEL VISTA INN - ABOUT US PAGE
+   ========================================= */
+
+/* Main About Page Container */
+
+.about-content {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 25px 20px;
+    line-height: 1.8;
+    box-sizing: border-box;
+}
+
+/* Main Heading */
+
+.about-content h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 28px;
+    color: #333333;
+}
+
+/* Section Headings */
+
+.about-content h3 {
+    margin-top: 30px;
+    margin-bottom: 12px;
+    font-size: 21px;
+    color: #333333;
+    border-bottom: 2px solid #D4AF37;
+    padding-bottom: 7px;
+}
+
+/* Paragraphs */
+
+.about-content p {
+    margin-bottom: 16px;
+    text-align: justify;
+    color: #444444;
+    font-size: 16px;
+}
+
+/* Location Highlight Box */
+
+.about-highlight {
+    background: #f8f5ed;
+    border-left: 4px solid #D4AF37;
+    padding: 20px;
+    margin: 25px 0;
+    border-radius: 5px;
+}
+
+.about-highlight strong {
+    display: block;
+    font-size: 18px;
+    color: #333333;
+    margin-bottom: 8px;
+}
+
+.about-highlight p {
+    margin-bottom: 0;
+}
+
+/* Services and Contact Lists */
+
+.about-content ul {
+    padding-left: 25px;
+}
+
+.about-content li {
+    margin-bottom: 12px;
+    color: #444444;
+    line-height: 1.7;
+}
+
+/* Contact Links */
+
+.about-content li a {
+    color: #9b7620;
+    text-decoration: none;
+}
+
+.about-content li a:hover {
+    text-decoration: underline;
+}
+
+/* Call to Action Buttons */
+
+.about-cta {
+    text-align: center;
+    margin: 35px 0 15px;
+}
+
+.about-cta a {
+    display: inline-block;
+    padding: 12px 24px;
+    margin: 7px;
+    border-radius: 5px;
+    background: #D4AF37;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.about-cta a:hover {
+    background: #a98220;
+}
+
+/* Footer Policy Links */
+
+.footer-policies {
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.footer-policies a {
+    color: inherit;
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+.footer-policies a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsive Design */
+
+@media screen and (max-width: 600px) {
+
+    .about-content {
+        margin: 15px auto;
+        padding: 18px 15px;
+    }
+
+    .about-content h2 {
+        font-size: 23px;
+    }
+
+    .about-content h3 {
+        font-size: 19px;
+    }
+
+    .about-content p {
+        font-size: 15px;
+    }
+
+    .about-highlight {
+        padding: 15px;
+    }
+
+    .about-cta a {
+        display: block;
+        margin: 12px auto;
+        max-width: 260px;
+    }
+
+    .footer-policies a {
+        display: inline-block;
+        margin: 5px;
+    }
+}
