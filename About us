@@ -1,142 +1,239 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>About Us – Hotel Vista Inn</title>
-  <meta name="description" content="Contact Hotel Vista Inn near Sawai Madhopur Railway Station & Ranthambore National Park. Get directions and reach us easily."/>
-  <meta property="og:title" content="Contact Us – Hotel Vista Inn" />
-  <meta property="og:description" content="Get in touch with Hotel Vista Inn located near Ranthambore Tiger Reserve." />
-  <meta property="og:image" content="images/map-screenshot.jpg" />
-  <meta property="og:url" content="https://yourhotelwebsite.com/contact.html " />
+
+  <title>About Us – Hotel Vista Inn, Ranthambore</title>
+
+  <meta name="description" content="Discover Hotel Vista Inn, a comfortable hotel near Sawai Madhopur Railway Station and Ranthambore National Park safari pickup point."/>
+
+  <meta name="keywords" content="Hotel Vista Inn, hotel near Ranthambore National Park, hotel near Sawai Madhopur Railway Station, budget hotel in Sawai Madhopur"/>
+
+  <meta property="og:title" content="About Us – Hotel Vista Inn"/>
+  <meta property="og:description" content="Learn about Hotel Vista Inn, your convenient accommodation near Ranthambore National Park and Sawai Madhopur Railway Station."/>
+  <meta property="og:image" content="images/logo.png"/>
+  <meta property="og:url" content="https://yourdomain.com/about.html"/>
+
+  <!-- Common Website CSS -->
   <link rel="stylesheet" href="style.css" />
+
+  <!-- About Page CSS -->
+  <link rel="stylesheet" href="about.css" />
 </head>
+
 <body>
+
+  <!-- Header -->
   <header class="site-header">
+
     <div class="brand">
-      <img src="images/logo.png" alt="Hotel Vista Inn Logo" class="logo-img">
+      <img src="images/logo.png"
+           alt="Hotel Vista Inn Logo"
+           class="logo-img">
+
       <h1 class="hotel-name">Hotel Vista Inn</h1>
     </div>
+
     <p>Ranthambore, Sawai Madhopur</p>
+
     <nav class="main-nav">
       <a href="index.html">Home</a>
-      <a href="#rooms">Rooms</a>
+      <a href="index.html#rooms">Rooms</a>
       <a href="offers.html">Offers</a>
+      <a href="about.html">About Us</a>
       <a href="contact.html">Contact</a>
     </nav>
+
   </header>
 
+
+  <!-- Main Content -->
   <main>
-    <section class="availability-section">
-      <h2>Contact Us</h2>
-      <p>We'd love to hear from you! Whether you're planning your trip to Ranthambore or need assistance with your booking, feel free to reach out.</p>
+
+    <section class="availability-section about-content">
+
+      <h2>About Hotel Vista Inn</h2>
+
+      <p>
+        Welcome to <strong>Hotel Vista Inn</strong>, a comfortable
+        accommodation destination located on Ranthambore Road,
+        Sawai Madhopur, Rajasthan. We aim to provide guests with
+        a pleasant and convenient stay while visiting the famous
+        Ranthambore National Park and Tiger Reserve.
+      </p>
+
+      <p>
+        Whether you are visiting Ranthambore for a wildlife safari,
+        a family holiday, a leisure trip or a short visit to Sawai
+        Madhopur, Hotel Vista Inn offers convenient accommodation
+        and easy access to the area's major travel destinations.
+      </p>
+
+
+      <div class="about-highlight">
+        <strong>Our Location Advantage</strong>
+
+        <p>
+          Hotel Vista Inn is situated approximately 800 metres
+          from Sawai Madhopur Railway Station, near Big Cat Safari
+          and the Ranthambore safari pickup area, making it a
+          convenient accommodation choice for wildlife travellers
+          and tourists.
+        </p>
+      </div>
+
+
+      <h3>Our Accommodation</h3>
+
+      <p>
+        We provide comfortable hotel rooms for individual travellers,
+        couples and families visiting Sawai Madhopur. Guests can
+        enquire about room availability, applicable tariffs and
+        accommodation facilities directly with our team.
+      </p>
+
+      <p>
+        Room tariffs may vary depending on travel dates, occupancy,
+        seasonal demand and availability. We provide the applicable
+        room tariff to guests before confirming their reservation.
+      </p>
+
+
+      <h3>Our Services</h3>
+
       <ul class="amenities-list">
-        <li>📍 <strong>Address:</strong> Hotel Vista Inn, 9A, Near Big Cat Safari, Ranthambhore Road, Sawai Madhopur, Rajasthan</li>
-        <li>📍 <strong>Address:</strong> Only 800 meter from Sawaimadhopur Railway Station Platform No. 04</li>
-        <li>📞 <strong>Phone:</strong> +91-9571719570, +918233647164</li>
-        <li>📧 <strong>Email:</strong> vista.ranthambore@gmail.com</li>
+        <li>Comfortable hotel room accommodation.</li>
+        <li>Direct room booking through our website, WhatsApp
+            and telephone.</li>
+        <li>Assistance with Ranthambore National Park safari
+            enquiries and bookings, subject to availability.
+            Safari charges are additional.</li>
+        <li>Convenient location near Sawai Madhopur Railway Station.</li>
+        <li>Assistance and information for guests planning
+            their Ranthambore visit.</li>
       </ul>
 
-      <h3>Visit Us</h3>
-      <div class="map-container">
-       <!--
-  Copyright 2023 Google LLC
 
-  Licensed under the Apache License, Version 2.0 (the "License");
-  you may not use this file except in compliance with the License.
-  You may obtain a copy of the License at
+      <h3>Easy Booking Process</h3>
 
-      https://www.apache.org/licenses/LICENSE-2.0
+      <p>
+        Guests can enquire about room availability through our
+        website or contact us directly by WhatsApp or telephone.
+        Our team confirms the applicable room tariff and
+        availability based on the selected travel dates and
+        occupancy.
+      </p>
 
-  Unless required by applicable law or agreed to in writing, software
-  distributed under the License is distributed on an "AS IS" BASIS,
-  WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-  See the License for the specific language governing permissions and
-  limitations under the License.
--->
-<!DOCTYPE html>
-<html>
-  <head>
-    <title>Locator</title>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <style>
-      html,
-      body {
-        height: 100%;
-        margin: 0;
-      }
+      <p>
+        Once the guest agrees to the quoted tariff, a secure
+        online payment link is shared through WhatsApp or email.
+        Payment is required within two hours of receiving the
+        payment link. The reservation is confirmed only after
+        successful payment and issuance of booking confirmation.
+      </p>
 
-      gmpx-store-locator {
-        width: 100%;
-        height: 100%;
 
-        /* These parameters customize the appearance of Locator Plus. See the documentation at
-           https://github.com/googlemaps/extended-component-library/blob/main/src/store_locator/README.md
-           for more information. */
-        --gmpx-color-surface: #fff;
-        --gmpx-color-on-surface: #212121;
-        --gmpx-color-on-surface-variant: #757575;
-        --gmpx-color-primary: #1967d2;
-        --gmpx-color-outline: #e0e0e0;
-        --gmpx-fixed-panel-width-row-layout: 28.5em;
-        --gmpx-fixed-panel-height-column-layout: 65%;
-        --gmpx-font-family-base: "Roboto", sans-serif;
-        --gmpx-font-family-headings: "Roboto", sans-serif;
-        --gmpx-font-size-base: 0.875rem;
-        --gmpx-hours-color-open: #188038;
-        --gmpx-hours-color-closed: #d50000;
-        --gmpx-rating-color: #ffb300;
-        --gmpx-rating-color-empty: #e0e0e0;
-      }
-    </style>
-    <script>
-      const CONFIGURATION = {
-        "locations": [
-          {"title":"Hotel Vista Inn","address1":"9A","address2":"Ranthambhor Rd, near Big Cat Safari, Patel Nagar, B, Adinath Nagar, Sawaimadhopur, Sawai Madhopur Muncipal Area, Rajasthan 322001, India","coords":{"lat":26.013420716177478,"lng":76.36103119325408},"placeId":"ChIJMbSs1GYlbjkRZD9u2WMLGP4"}
-        ],
-        "mapOptions": {"center":{"lat":38.0,"lng":-100.0},"fullscreenControl":true,"mapTypeControl":false,"streetViewControl":false,"zoom":4,"zoomControl":true,"maxZoom":17,"mapId":""},
-        "mapsApiKey": "AIzaSyC5gC1rUjbvk4L3cmiLHNKLkSuEgkduWys",
-        "capabilities": {"input":false,"autocomplete":false,"directions":false,"distanceMatrix":false,"details":false,"actions":false}
-      };
+      <h3>Our Location</h3>
 
-    </script>
-    <script type="module">
-      document.addEventListener('DOMContentLoaded', async () => {
-        await customElements.whenDefined('gmpx-store-locator');
-        const locator = document.querySelector('gmpx-store-locator');
-        locator.configureFromQuickBuilder(CONFIGURATION);
-      });
-    </script>
-  </head>
-  <body>
-    <script type="module" src="https://ajax.googleapis.com/ajax/libs/@googlemaps/extended-component-library/0.6.15/index.min.js"></script>
+      <p>
+        <strong>Hotel Vista Inn</strong><br>
+        9A, Near Big Cat Safari, Ranthambhore Road,<br>
+        Sawai Madhopur, Rajasthan – 322001, India.
+      </p>
 
-    <!-- Uses components from the Extended Component Library; see
-         https://github.com/googlemaps/extended-component-library for more information
-         on these HTML tags and how to configure them. -->
-    <gmpx-api-loader key="AIzaSyC5gC1rUjbvk4L3cmiLHNKLkSuEgkduWys" solution-channel="GMP_QB_locatorplus_v11_c"></gmpx-api-loader>
-    <gmpx-store-locator map-id="DEMO_MAP_ID"></gmpx-store-locator>
-  </body>
-</html>
+
+      <h3>Contact & Reservations</h3>
+
+      <p>
+        For room availability, booking enquiries, accommodation
+        details or assistance with your Ranthambore visit,
+        please contact our team.
+      </p>
+
+      <ul class="amenities-list">
+
+        <li>
+          <strong>Phone:</strong>
+          <a href="tel:+919571719570">+91-9571719570</a>,
+          <a href="tel:+918233647164">+91-8233647164</a>
+        </li>
+
+        <li>
+          <strong>Email:</strong>
+          <a href="mailto:vista.ranthambore@gmail.com">
+            vista.ranthambore@gmail.com
+          </a>
+        </li>
+
+        <li>
+          <strong>Address:</strong>
+          9A, Near Big Cat Safari, Ranthambhore Road,
+          Sawai Madhopur, Rajasthan, India.
+        </li>
+
+      </ul>
+
+
+      <div class="about-cta">
+
+        <a href="index.html#rooms">
+          Explore Our Rooms
+        </a>
+
+        <a href="https://wa.me/919571719570?text=Hello%20Hotel%20Vista%20Inn,%20I%20want%20to%20enquire%20about%20room%20availability."
+           target="_blank"
+           rel="noopener noreferrer">
+          Book Through WhatsApp
+        </a>
+
       </div>
+
     </section>
+
   </main>
 
+
+  <!-- Footer -->
   <footer class="site-footer">
-    <p>© 2025 Hotel Vista Inn. All rights reserved.</p>
-    <p><a href="index.html">Back to Home</a></p>
+
+    <p>© 2026 Hotel Vista Inn. All rights reserved.</p>
+
+    <p>
+      <a href="index.html">Home</a> |
+      <a href="about.html">About Us</a> |
+      <a href="contact.html">Contact Us</a>
+    </p>
+
+    <p class="footer-policies">
+      <a href="/privacy-policy.pdf" target="_blank">
+        Privacy Policy
+      </a>
+      |
+      <a href="/terms-and-conditions.pdf" target="_blank">
+        Terms & Conditions
+      </a>
+      |
+      <a href="/refund-cancellation-policy.pdf" target="_blank">
+        Refund & Cancellation Policy
+      </a>
+    </p>
+
   </footer>
 
-  <!-- WhatsApp Button -->
+
+  <!-- WhatsApp Floating Button -->
   <a
-    href=" https://wa.me/919571719570?text=Hello%20I%20want%20to%20know%20about%20booking"
+    href="https://wa.me/919571719570?text=Hello%20I%20want%20to%20know%20about%20booking"
     class="whatsapp-float"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Chat on WhatsApp"
-  >
+    aria-label="Chat on WhatsApp">
+
     <i class="fab fa-whatsapp"></i>
+
   </a>
+
 </body>
 </html>
