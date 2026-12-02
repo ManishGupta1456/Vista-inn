@@ -522,13 +522,19 @@ body {
 ================================= */
 
 
+
+/* Checkout Flow Section */
+
 .checkout-section {
-  padding: 3rem 1rem;
+  box-sizing: border-box;
+  width: 100%;
   max-width: 800px;
-  margin: auto;
+  padding: 3rem 1.5rem;
+  margin: 0 auto;
   background-color: #fafafa;
   font-size: 1rem;
   line-height: 1.7;
+  text-align: left;
 }
 
 .checkout-section h2 {
@@ -537,13 +543,14 @@ body {
   text-align: center;
 }
 
-.checkout-section p {
+.checkout-section > p {
   margin-bottom: 1rem;
+  text-align: left;
 }
 
 .checkout-list {
   padding-left: 25px;
-  margin-top: 1rem;
+  margin: 1rem 0 0;
 }
 
 .checkout-list li {
@@ -581,5 +588,4 @@ body {
   }
 }
 
-}
 
