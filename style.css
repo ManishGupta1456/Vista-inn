@@ -521,109 +521,63 @@ body {
    CHECKOUT FLOW SECTION
 ================================= */
 
-.checkout-flow {
-  max-width: 1000px;
-  margin: 50px auto;
-  padding: 35px 25px;
-  background: #ffffff;
-  border-radius: 12px;
-}
 
-.checkout-flow h2 {
-  text-align: center;
-  font-size: 28px;
-  color: #333333;
-  margin-bottom: 12px;
-}
-
-.checkout-intro {
-  text-align: center;
-  color: #666666;
-  font-size: 15px;
+.checkout-section {
+  padding: 3rem 1rem;
+  max-width: 800px;
+  margin: auto;
+  background-color: #fafafa;
+  font-size: 1rem;
   line-height: 1.7;
-  max-width: 700px;
-  margin: 0 auto 30px;
 }
 
-.checkout-steps {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+.checkout-section h2 {
+  color: #1d2938;
+  margin-bottom: 1rem;
+  text-align: center;
 }
 
-.checkout-step {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 22px 20px;
-  background: #f8f9fa;
-  border: 1px solid #eeeeee;
-  border-radius: 10px;
-  transition: transform 0.25s ease,
-              box-shadow 0.25s ease;
+.checkout-section p {
+  margin-bottom: 1rem;
 }
 
-.checkout-step:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+.checkout-list {
+  padding-left: 25px;
+  margin-top: 1rem;
 }
 
-.step-number {
-  flex-shrink: 0;
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #8b1e24;
-  color: #ffffff;
-  font-size: 15px;
+.checkout-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #eee;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
+  line-height: 1.7;
+  color: #333;
+}
+
+.checkout-list li strong {
+  color: #1d2938;
   font-weight: 700;
-  border-radius: 50%;
 }
 
-.step-content h3 {
-  margin: 2px 0 9px;
-  color: #333333;
-  font-size: 17px;
-}
-
-.step-content p {
-  margin: 0;
-  color: #666666;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.step-content a {
+.checkout-list li a {
   color: #8b1e24;
   font-weight: 600;
   text-decoration: none;
 }
 
-.step-content a:hover {
+.checkout-list li a:hover {
   text-decoration: underline;
 }
 
 /* Mobile Responsive */
 
 @media (max-width: 768px) {
-  .checkout-flow {
-    margin: 30px 12px;
-    padding: 25px 15px;
+  .checkout-section {
+    padding: 2rem 1rem;
   }
 
-  .checkout-flow h2 {
-    font-size: 24px;
-  }
-
-  .checkout-steps {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .checkout-step {
-    padding: 18px 15px;
+  .checkout-list {
+    padding-left: 22px;
   }
 }
 
