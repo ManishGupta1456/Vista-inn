@@ -1,591 +1,272 @@
-body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-  margin: 0;
-  padding: 0;
-  line-height: 1.6;
-  background-color: #f9f9f9;
-  color: #333;
+/* ==========================================================
+   HOTEL VISTA INN – style.css  (fresh rewrite)
+   Theme: "Tiger Sunset" – Tiger Orange + Deep Forest + Gold
+   Look : bold outlines, offset shadows, tiger-stripe edges
+   Works: mobile, tablet, laptop (mobile-first)
+   Fonts: Bricolage Grotesque (headings), DM Sans (body),
+          Noto Sans Devanagari (Hindi fallback, loads only if used)
+   ========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=DM+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap');
+
+/* ---------- 1. COLOUR + FONT SETTINGS (change palette here only) ---------- */
+:root {
+  /* Option A: Tiger Sunset (ACTIVE) */
+  --primary: #FF6B1A;      /* Tiger Orange: buttons, highlights   */
+  --on-primary: #1B1B1B;   /* text on orange (dark = readable)    */
+  --dark: #0B3D3A;         /* Deep Forest: header, footer, outlines */
+  --dark-2: #145A55;       /* lighter forest: gradients, links    */
+  --accent: #FFC145;       /* Gold: hover + shadows               */
+  --on-accent: #1B1B1B;
+  --bg: #F2F7F4;           /* page background                     */
+  --surface: #FFFFFF;      /* cards                               */
+  --ink: #1B1B1B;          /* body text                           */
+  --muted: #4F5B58;
+  --line: #D5E3DC;
+
+  --font-head: 'Bricolage Grotesque', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-body: 'DM Sans', 'Noto Sans Devanagari', system-ui, 'Segoe UI', sans-serif;
+  --container: 860px;
 }
 
+/* Option B: Electric Safari – replace the values above with these
+   --primary:#5B2EE5; --on-primary:#FFFFFF; --dark:#1E1048; --dark-2:#2E1A6B;
+   --accent:#B8F13D; --on-accent:#14101F; --bg:#F6F2FF; --ink:#14101F;
+   --muted:#4A4560; --line:#DDD3F7;                                          */
+
+/* Option C: Teal Pop – replace the values above with these
+   --primary:#00A6A6; --on-primary:#102524; --dark:#0A4A4A; --dark-2:#0F6666;
+   --accent:#FF3D81; --on-accent:#102524; --bg:#F4FBFA; --ink:#102524;
+   --muted:#3E5654; --line:#CFE8E5;                                          */
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; padding: 0;
+  font-family: var(--font-body);
+  font-size: 1rem; line-height: 1.65;
+  color: var(--ink); background: var(--bg);
+  overflow-x: hidden;
+}
+img { max-width: 100%; height: auto; }
+h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; color: var(--dark); }
+a { color: var(--dark-2); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- 3. HEADER ---------- */
 .site-header {
-  background-color: #1d2938;
-  color: white;
-  text-align: center;
-  padding: 1.5rem 1rem;
+  position: relative;
+  background: linear-gradient(135deg, var(--dark), var(--dark-2));
+  color: #fff; text-align: center;
+  padding: 1.5rem 1rem 2.25rem;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
+.site-header::after {            /* tiger-stripe edge */
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 10px;
+  background: repeating-linear-gradient(115deg, var(--primary) 0 16px, var(--dark) 16px 26px);
 }
-
-.logo-img {
-  height: 70px;
-  width: auto;
-  border-radius: 8px;
-}
-
+.brand { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 0.4rem; }
+.logo-img { height: 80px; width: auto; border-radius: 14px; }
 .hotel-name {
-  font-size: 2.5rem;
-  font-weight: 700;
-  color: #fff;
-  margin: 0;
+  font-family: var(--font-head); font-weight: 800;
+  font-size: clamp(1.9rem, 6vw, 3.4rem);
+  letter-spacing: -0.02em; color: #fff; margin: 0; text-align: center;
 }
-
-.site-header p {
-  font-size: 1.1rem;
-  color: #ccc;
-  margin-bottom: 1rem;
-}
-
-.main-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 1.5rem;
-}
-
+.site-header p { font-size: 1.05rem; color: rgba(255,255,255,.85); margin: 0 0 1rem; }
+.main-nav { display: flex; justify-content: center; flex-wrap: wrap; gap: 0.5rem; }
 .main-nav a {
-  color: #ffffff;
-  text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s ease;
+  color: #fff; text-decoration: none; font-weight: 600;
+  padding: 0.5rem 1.1rem; border: 2px solid rgba(255,255,255,.35); border-radius: 999px;
+  transition: background .2s, color .2s, border-color .2s;
 }
+.main-nav a:hover, .main-nav a:focus-visible { background: var(--primary); color: var(--on-primary); border-color: var(--primary); }
 
-.main-nav a:hover {
-  color: #ffd700;
-}
-
-/* Hero Section */
+/* ---------- 4. HERO + SLIDER ---------- */
 .hero-section {
-  position: relative;
-  height: 600px;
-  overflow: hidden;
+  position: relative; overflow: hidden;
+  height: clamp(360px, 62vh, 600px);
+  display: flex; align-items: center; justify-content: center;
 }
-
-.slideshow-container {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.slide {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
-  transition: opacity 1.2s ease-in-out;
-}
-
-.slide.active {
-  opacity: 1;
-  z-index: 1;
-}
-
+.slideshow-container { position: absolute; inset: 0; }
+.slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease-in-out; }
+.slide.active { opacity: 1; z-index: 1; }
 .overlay-text {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  color: white;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 4rem 1rem;
-  background: rgba(0, 0, 0, 0.5);
+  position: relative; z-index: 2; width: 100%; height: 100%;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center; color: #fff; padding: 2rem 1rem;
+  background: linear-gradient(to top, rgba(11,61,58,.8), rgba(11,61,58,.2));
 }
+.overlay-text h2 { color: #fff; font-size: clamp(1.7rem, 5vw, 2.8rem); margin: 0 0 1rem; }
+.overlay-text p { font-size: clamp(1rem, 2.5vw, 1.2rem); max-width: 600px; margin: 0; }
 
-.overlay-text h2 {
-  font-size: 2.5rem;
-  margin-bottom: 1rem;
+.slider { width: 100%; margin: 0; padding: 0; overflow: hidden; }
+.swiper { width: 100%; }
+.swiper-slide img { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 70vh; object-fit: cover; }
+
+/* ---------- 5. BUTTONS (one style everywhere) ---------- */
+.search-form button, .booking-form button, .book-now-button, .book-now-link {
+  display: inline-block; padding: 0.8rem 1.7rem;
+  background: var(--primary); color: var(--on-primary) !important;
+  border: 2px solid var(--dark); border-radius: 999px;
+  font-family: var(--font-head); font-weight: 700; font-size: 1rem; line-height: 1.2;
+  text-decoration: none; cursor: pointer;
+  box-shadow: 3px 3px 0 var(--dark);
+  transition: transform .15s, box-shadow .15s, background .15s;
 }
-
-.overlay-text p {
-  font-size: 1.2rem;
-  max-width: 600px;
+.search-form button:hover, .booking-form button:hover, .book-now-button:hover, .book-now-link:hover,
+.search-form button:focus-visible, .booking-form button:focus-visible, .book-now-button:focus-visible, .book-now-link:focus-visible {
+  background: var(--accent); color: var(--on-accent) !important;
+  transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--dark); text-decoration: none;
 }
+.book-now-link { margin-top: 1rem; }
 
-/* Availability Section */
-.availability-section {
-  padding: 3rem 1rem;
-  background-color: #fff;
-  text-align: center;
-}
-
-.availability-section h2 {
-  font-size: 2rem;
-  margin-bottom: 2rem;
-  color: #1d2938;
-}
-
+/* ---------- 6. AVAILABILITY FORM ---------- */
+.availability-section { padding: 3rem 1rem; background: var(--surface); text-align: center; }
+.availability-section h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); margin: 0 0 1.75rem; }
 .search-form {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-  max-width: 800px;
-  margin: 0 auto 2rem;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 1rem;
+  max-width: 900px; margin: 0 auto;
+  padding: 1.5rem; background: var(--bg);
+  border: 2px solid var(--dark); border-radius: 22px; box-shadow: 6px 6px 0 var(--primary);
 }
-
-.search-form label {
-  display: flex;
-  flex-direction: column;
-  font-weight: bold;
-  font-size: 0.95rem;
-  min-width: 140px;
+.search-form label { display: flex; flex-direction: column; text-align: left; font-weight: 600; font-size: 0.95rem; min-width: 150px; flex: 1 1 150px; }
+.search-form input, .search-form select,
+.booking-form input, .booking-form select {
+  padding: 0.7rem 0.8rem; margin-top: 0.3rem; font: inherit; font-size: 1rem;
+  background: #fff; color: var(--ink);
+  border: 2px solid var(--line); border-radius: 12px;
 }
+.search-form input:focus, .search-form select:focus,
+.booking-form input:focus, .booking-form select:focus { border-color: var(--primary); outline: none; }
 
-.search-form input,
-.search-form select {
-  padding: 0.6rem;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-  margin-top: 0.3rem;
-  font-size: 1rem;
+/* ---------- 7. CONTENT SECTIONS ---------- */
+.experience-section, .checkout-section { width: 100%; max-width: var(--container); margin: 0 auto; padding: 3rem 1.25rem; line-height: 1.7; }
+.experience-section h2, .experience-section h3 { margin: 0 0 1rem; }
+.experience-section h2::after, .checkout-section h2::after, .availability-section h2::after, .offers h2::after {
+  content: ""; display: block; width: 64px; height: 8px; margin-top: 0.6rem; border-radius: 4px;
+  background: repeating-linear-gradient(115deg, var(--primary) 0 10px, var(--dark) 10px 16px);
 }
-
-.search-form button {
-  padding: 0.7rem 1.5rem;
-  background-color: #2e3b4e;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: background-color 0.3s ease;
-}
-
-.search-form button:hover {
-  background-color: #1d2938;
-}
-
-/* Experience Section */
-.experience-section {
-  padding: 3rem 1rem;
-  max-width: 800px;
-  margin: auto;
-  background-color: #fafafa;
-  font-size: 1rem;
-  line-height: 1.7;
-}
-
-.experience-section h2,
-.experience-section h3 {
-  color: #1d2938;
-  margin-bottom: 1rem;
-}
-
-.experience-section ul {
-  list-style: none;
-  padding-left: 0;
-  margin-top: 1rem;
-}
-
+.checkout-section h2::after, .availability-section h2::after, .offers h2::after { margin-left: auto; margin-right: auto; }
+.experience-section ul { list-style: none; padding: 0; margin: 1rem 0 0; }
 .experience-section li {
-  padding: 0.5rem 0rem;
-  border-bottom: 1px solid #eee;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: flex; align-items: center; gap: 0.7rem;
+  padding: 0.65rem 0; border-bottom: 1px dashed var(--line);
   font-size: clamp(1rem, 1.5vw, 1.1rem);
-  
 }
-
 .experience-section li::before {
-  content: "✔";
-  color: #2e3b4e;
-  font-weight: bold;
+  content: "✔"; flex: 0 0 1.5rem; width: 1.5rem; height: 1.5rem;
+  display: grid; place-items: center; border-radius: 50%;
+  background: var(--primary); color: var(--on-primary); font-size: 0.8rem; font-weight: 700;
 }
 
-.rooms, .contact {
-  padding: 2rem;
-  max-width: 800px;
-  margin: auto;
-}
+.rooms, .contact, .offers { max-width: var(--container); margin: 0 auto; padding: 2rem 1.25rem; }
+.offers { text-align: center; }
 
-.room {
-  background-color: #f1f1f1;
-  margin: 1rem 0;
-  padding: 1rem;
-  border-radius: 8px;
-  transition: background-color 0.3s ease;
+.room, .offer-card {
+  background: var(--surface); border: 2px solid var(--dark);
+  border-radius: 20px; padding: 1.25rem 1.5rem; margin: 1.25rem 0;
+  box-shadow: 6px 6px 0 var(--accent);
+  transition: transform .15s, box-shadow .15s;
 }
+.room:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--accent); }
+.room h3, .offer-card h3 { margin: 0 0 0.4rem; color: var(--dark); }
+.room h3 a { color: var(--dark); text-decoration: none; }
+.room h3 a:hover { text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 4px; }
+.offer-card { border-left: 10px solid var(--primary); text-align: left; }
 
-.room:hover {
-  background-color: #e0e0e0;
-}
+/* ---------- 8. ROOM DETAIL PAGES ---------- */
+.room-detail { max-width: var(--container); margin: 0 auto; padding: 2rem 1.25rem; font-size: 1.05rem; }
+.room-detail ul { list-style: none; padding: 0; }
+.room-detail ul li { margin-bottom: 0.55rem; }
+.room-hero { display: flex; flex-direction: column; gap: 1rem; text-align: center; }
+.room-hero img, .room-detail img { width: 100%; border: 2px solid var(--dark); border-radius: 18px; }
 
-footer {
-  background-color: #2e3b4e;
-  color: white;
-  text-align: center;
-  padding: 1rem;
-}
-.booking-form {
-  padding: 2rem;
-  max-width: 600px;
-  margin: auto;
-}
-
+/* ---------- 9. BOOKING FORM ---------- */
+.booking-form { max-width: 600px; margin: 0 auto; padding: 2rem 1.25rem; }
 .booking-form form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  display: flex; flex-direction: column; gap: 1rem; padding: 1.5rem;
+  background: var(--surface); border: 2px solid var(--dark); border-radius: 22px; box-shadow: 6px 6px 0 var(--primary);
+}
+.booking-form label { display: flex; flex-direction: column; font-weight: 600; }
+
+/* ---------- 10. CHECKOUT FLOW ---------- */
+.checkout-section h2 { text-align: center; margin: 0 0 1rem; }
+.checkout-section > p { margin: 0 0 1rem; }
+.checkout-list { padding-left: 1.5rem; margin: 1rem 0 0; }
+.checkout-list li { padding: 0.65rem 0; border-bottom: 1px dashed var(--line); font-size: clamp(1rem, 1.5vw, 1.1rem); }
+.checkout-list li strong { color: var(--dark); font-weight: 700; }
+.checkout-list li a { color: var(--dark-2); font-weight: 600; text-decoration: underline; text-decoration-color: var(--primary); text-underline-offset: 3px; }
+
+/* ---------- 11. FOOTER ---------- */
+footer { position: relative; background: var(--dark); color: #fff; text-align: center; padding: 2rem 1rem 1.5rem; }
+footer::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px;
+  background: repeating-linear-gradient(115deg, var(--primary) 0 16px, var(--dark) 16px 26px);
+}
+.footer-policies a { color: var(--accent); text-decoration: none; margin: 0 8px; }
+.footer-policies a:hover { color: #fff; text-decoration: underline; }
+.back-home-link, .back-home-link:visited, .back-home-link:active, .back-home-link:hover, .back-home-link:focus {
+  color: var(--accent) !important; font-weight: 700 !important; text-decoration: underline !important; background: transparent !important;
 }
 
-.booking-form label {
-  font-weight: bold;
-  display: flex;
-  flex-direction: column;
+/* ---------- 12. FLOATING WHATSAPP + CALL BUTTONS ---------- */
+.whatsapp-float, .call-float {
+  position: fixed; right: 16px; z-index: 100;
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; text-decoration: none;
+  border: 2px solid var(--dark); box-shadow: 3px 3px 0 var(--dark);
 }
+.whatsapp-float { bottom: 20px; background: #25D366; color: #fff; }
+.call-float { bottom: 88px; background: var(--primary); color: var(--on-primary); }
 
-.booking-form input,
-.booking-form select {
-  padding: 0.5rem;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-}
-
-.booking-form button {
-  padding: 0.7rem 1.5rem;
-  background-color: #2e3b4e;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.booking-form button:hover {
-  background-color: #1d2938;
-}
-.offers {
-  padding: 2rem;
-  max-width: 800px;
-  margin: auto;
-  text-align: center;
-}
-
-.offer-card {
-  background-color: #f7f7f7;
-  border-left: 5px solid #2e3b4e;
-  padding: 1rem;
-  margin-bottom: 1rem;
-  border-radius: 8px;
-  text-align: left;
-}
-
-.offer-card h3 {
-  margin-top: 0;
-  color: #2e3b4e;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-bottom: 1rem;
-}
-
-.logo-img {
-  height: 85px;   /* You can increase/decrease this */
-  width: auto;
-}
-.hotel-name {
-  font-size: 3.5rem; 
-  font-weight: bold;
-  color: #ffffff; 
-  font-family: 'Bradley Hand ITC', serif; 
-  margin: 0;
-  text-align: center;
-}
-.room-detail {
-  padding: 2rem;
-  max-width: 800px;
-  margin: auto;
-  font-size: 1.1rem;
-  line-height: 1.6;
-}
-
-.room-detail ul {
-  list-style: none;
-  padding-left: 0;
-}
-
-.room-detail ul li {
-  margin-bottom: 0.5rem;
-}
-.room-hero {
-  display: flex;
-text-align: center;
-  flex-direction: column;
-  gap: 1rem;
-}
-.whatsapp-float {
-  position: fixed;
-  width: 60px;
-  height: 60px;
-  bottom: 40px;
-  right: 40px;
-  background-color: #25d366;
-  color: white;
-  border-radius: 50px;
-  text-align: center;
-  font-size: 30px;
-  box-shadow: 2px 2px 3px #999;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-decoration: none;
-}
-.book-now-button {
-  display: inline-block;
-  padding: 10px 20px;
-  background-color: #28a745;
-  color: white;
-  text-decoration: none;
-  border-radius: 5px;
-}
-/* Make the slider full width */
-.slider {
-  width: 100vw;         /* Full viewport width */
-  height: auto;
-  margin: 0;
-  padding: 0;
-}
-
-.swiper {
-  width: 100%;
-  height: 100%;
-}
-
-.swiper-slide img {
-  width: 100%;
-  height: auto;
-  display: block;
-  object-fit: cover;
-}
-.book-now-link {
-  display: inline-block;
-  background-color: #ffd700;
-  color: #1d2938 !important;
-  padding: 12px 28px;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-  cursor: pointer;
-  text-decoration: none;
-  margin-top: 1rem;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.12);
-  transition: background 0.2s, color 0.2s;
-}
-.book-now-link:hover,
-.book-now-link:focus {
-  background-color: #ffc200;
-  color: #222 !important;
-  text-decoration: none;
-}
-
-.back-home-link {
-  color: #ffd700 !important;
-  font-weight: bold !important;
-  text-decoration: underline !important;
-  background: transparent !important;
-}
-.back-home-link:visited,
-.back-home-link:active,
-.back-home-link:hover,
-.back-home-link:focus {
-  color: #ffd700 !important;
-}
-/* --- other styles above --- */
-@media (max-width: 600px) {
-    .experience-section li {
-    font-size: 1rem !important;
-    
-  }
-}
-@media (max-width: 600px) {
-  /* Shrink hotel name and logo for mobile */
-  .hotel-name {
-    font-size: 2rem !important;
-    white-space: nowrap;
-  }
-  .logo-img {
-    height: 60px;
-    max-width: 60px;
-  }
-.main-nav {
-    gap: 0.3rem;  /* or even 0.3rem, adjust as needed */
-  }
-  /* Enlarge nav links for mobile */
-  .main-nav a {
-    font-size: 1rem;
-    padding: 0.3em 0.6em;
-    
-  }
-}
-body {
-  background: linear-gradient(120deg, #E3F0FF 0%, #F8F8FF 100%);
-  font-family: Arial, sans-serif;
-}
-
+/* ---------- 13. LOGIN / INVOICE PAGES (kept for your admin pages) ---------- */
+body.admin-page { background: linear-gradient(120deg, #E3F0FF 0%, #F8F8FF 100%); }
 .login-card, .invoice-card {
-  max-width: 650px;
-  margin: 40px auto;
-  background: #fff;
-  padding: 30px;
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(40,150,190,0.15);
+  max-width: 650px; margin: 40px auto; padding: 30px;
+  background: #fff; border-radius: 16px; box-shadow: 0 6px 20px rgba(11,61,58,.15);
 }
-
-.hotel-header {
-  text-align: center;
-  color: #2279c2;
-  margin-bottom: 20px;
-}
-
-.form-label {
-  font-weight: bold;
-  color: #316dab;
-}
-
-.form-input {
-  width: 100%;
-  padding: 7px;
-  border-radius: 8px;
-  border: 1px solid #b4d2ec;
-  margin-bottom: 15px;
-  background: #eef6fc;
-}
-
-.flex-row {
-  display: flex;
-  gap: 18px;
-}
-
+.hotel-header { text-align: center; color: var(--dark); margin-bottom: 20px; }
+.form-label { font-weight: 600; color: var(--dark); }
+.form-input { width: 100%; padding: 8px 10px; margin-bottom: 15px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); font: inherit; }
+.flex-row { display: flex; gap: 18px; }
 .form-group { flex: 1; }
+.btn-primary { background: var(--primary); color: var(--on-primary); border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.btn-action { background: var(--accent); color: var(--on-accent); border: none; padding: 10px 20px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+.btn-secondary { background: var(--line); color: var(--dark); border: none; padding: 7px 14px; border-radius: 10px; cursor: pointer; }
+.error-msg { color: #C62828; margin-top: 10px; }
 
-.btn-primary {
-  background: linear-gradient(90deg,#2279c2,#18a6f7);
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
-  cursor: pointer;
+/* ---------- 14. TABLET AND LAPTOP ---------- */
+@media (min-width: 768px) {
+  .whatsapp-float { right: 28px; bottom: 28px; }
+  .call-float { right: 28px; bottom: 96px; }
+  .logo-img { height: 90px; }
+}
+@media (min-width: 1100px) {
+  :root { --container: 1000px; }
+  .main-nav { gap: 0.75rem; }
 }
 
-.btn-action {
-  background: #ffb622;
-  color: white;
-  border: none;
-  padding: 10px 20px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.btn-secondary {
-  background: #b4d2ec;
-  color: #2279c2;
-  border: none;
-  padding: 7px 14px;
-  border-radius: 8px;
-}
-
-.error-msg {
-  color: red;
-  margin-top: 10px;
-}
-.footer-policies a {
-    color: #D4AF37;
-    text-decoration: none;
-    margin: 0 8px;
-}
-
-.footer-policies a:hover {
-    color: #FFFFFF;
-    text-decoration: underline;
-
-  
-/* =================================
-   CHECKOUT FLOW SECTION
-================================= */
-
-
-
-/* Checkout Flow Section */
-
-.checkout-section {
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 800px;
-  padding: 3rem 1.5rem;
-  margin: 0 auto;
-  background-color: #fafafa;
-  font-size: 1rem;
-  line-height: 1.7;
-  text-align: left;
-}
-
-.checkout-section h2 {
-  color: #1d2938;
-  margin-bottom: 1rem;
-  text-align: center;
-}
-
-.checkout-section > p {
-  margin-bottom: 1rem;
-  text-align: left;
-}
-
-.checkout-list {
-  padding-left: 25px;
-  margin: 1rem 0 0;
-}
-
-.checkout-list li {
-  padding: 0.6rem 0;
-  border-bottom: 1px solid #eee;
-  font-size: clamp(1rem, 1.5vw, 1.1rem);
-  line-height: 1.7;
-  color: #333;
-}
-
-.checkout-list li strong {
-  color: #1d2938;
-  font-weight: 700;
-}
-
-.checkout-list li a {
-  color: #8b1e24;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.checkout-list li a:hover {
-  text-decoration: underline;
-}
-
-/* Mobile Responsive */
-
+/* ---------- 15. PHONES ---------- */
 @media (max-width: 768px) {
-  .checkout-section {
-    padding: 2rem 1rem;
-  }
-
-  .checkout-list {
-    padding-left: 22px;
-  }
+  .flex-row { flex-direction: column; gap: 0; }
+  .search-form { padding: 1.1rem; }
+  .search-form label { flex: 1 1 100%; }
+  .search-form button { width: 100%; }
+}
+@media (max-width: 600px) {
+  .site-header { padding: 1.1rem 0.75rem 1.9rem; }
+  .logo-img { height: 60px; }
+  .main-nav { gap: 0.4rem; }
+  .main-nav a { font-size: 0.95rem; padding: 0.4rem 0.8rem; }
+  .swiper-slide img { aspect-ratio: 4 / 3; }
+  .experience-section, .checkout-section { padding: 2rem 1rem; }
+  .room, .offer-card { padding: 1rem 1.1rem; box-shadow: 4px 4px 0 var(--accent); }
+  .footer-policies a { display: inline-block; margin: 0.25rem 6px; }
+  footer { padding-bottom: 5.5rem; }   /* keeps text clear of floating buttons */
 }
 
-
+/* ---------- 16. ACCESSIBILITY ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
